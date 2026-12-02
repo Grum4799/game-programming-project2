@@ -8,6 +8,7 @@
 #include "HazardComponent.h"
 #include "HealthComponent.h"
 #include "PatrolChaseComponent.h"
+#include "PhysicsToolsComponent.h"
 #include "PickupComponent.h"
 #include "ProjectileComponent.h"
 #include "ShooterComponent.h"
@@ -15,9 +16,11 @@
 
 std::map<std::string, std::function<void(GameObject&, const json&)>> ComponentFactory::builders = {
     {"Body", [](GameObject& o, const json& j) {
+        bool gravity = j.value("gravity", false), rotates = j.value("rotates", false);
         o.add<BodyComponent>(j.value("x", 0.f), j.value("y", 0.f), j.value("w", 32.f), j.value("h", 32.f),
                              j.value("vx", 0.f), j.value("vy", 0.f), j.value("angle", 0.f),
-                             j.value("gravity", false), j.value("solid", false), j.value("collides", false));
+                             gravity, j.value("solid", false), j.value("collides", false), rotates,
+                             j.value("friction", gravity && !rotates ? 0.f : 0.3f), j.value("density", 1.f));
     }},
     {"Sprite", [](GameObject& o, const json& j) {
         o.add<SpriteComponent>(j.at("texture").get<std::string>(), j.value("flip", false), j.value("tile", false));
@@ -44,6 +47,10 @@ std::map<std::string, std::function<void(GameObject&, const json&)>> ComponentFa
     {"Pickup",     [](GameObject& o, const json& j) { o.add<PickupComponent>(j.value("value", 1)); }},
     {"Goal",       [](GameObject& o, const json& j) { o.add<GoalComponent>(j.at("unlockedTexture").get<std::string>()); }},
     {"Checkpoint", [](GameObject& o, const json& j) { o.add<CheckpointComponent>(j.at("activeTexture").get<std::string>()); }},
+    {"PhysicsTools", [](GameObject& o, const json& j) {
+        o.add<PhysicsToolsComponent>(j.value("range", 160.f), j.value("pushForce", 3000.f),
+                                     j.value("launchSpeed", 650.f), j.value("spinSpeed", 720.f));
+    }},
 };
 
 void ComponentFactory::add(GameObject& obj, const json& data) {

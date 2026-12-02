@@ -5,7 +5,15 @@
       { "type": "Body", "w": 36, "h": 44, "gravity": true, "collides": true },
       { "type": "Sprite", "texture": "robot", "flip": true },
       { "type": "Controller", "speed": 260, "jump": 700 },
-      { "type": "Health", "lives": 3, "invulnerable": 1.5 }
+      { "type": "Health", "lives": 3, "invulnerable": 1.5 },
+      { "type": "PhysicsTools", "range": 220, "pushForce": 3000, "launchSpeed": 650, "spinSpeed": 720 }
+    ]
+  },
+  "Crate": {
+    "tag": "crate",
+    "components": [
+      { "type": "Body", "w": 32, "h": 32, "gravity": true, "collides": true, "rotates": true, "friction": 0.6 },
+      { "type": "Sprite", "texture": "crate" }
     ]
   },
   "Drone": {

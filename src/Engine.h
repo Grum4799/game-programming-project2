@@ -36,6 +36,7 @@ public:
     static void spawn(const std::string& prefab, const json& overrides);
 
     static GameObject* find(const std::string& tag);
+    static std::vector<b2Fixture*> queryAABB(const SDL_FRect& area);
     static void requestLevel(const std::string& path);
     static void restartLevel() { requestLevel(currentLevel); }
     static void finishLevel();

@@ -47,6 +47,7 @@ void Engine::run() {
         dt = std::min(float((frameStart - last) / freq), 1.0f / 30.0f);
         last = frameStart;
 
+        Input::beginFrame();
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_QUIT || (e.type == SDL_KEYDOWN && e.key.keysym.sym == SDLK_ESCAPE)) running = false;
@@ -100,8 +101,12 @@ void Engine::stepPhysics() {
     for (auto& o : objects)
         if (auto body = o->get<BodyComponent>()) body->pushToPhysics();
     world->Step(dt, 8, 3);
-    for (auto& o : objects)
-        if (auto body = o->get<BodyComponent>()) body->pullFromPhysics();
+    for (auto& o : objects) {
+        auto body = o->get<BodyComponent>();
+        if (!body) continue;
+        body->pullFromPhysics();
+        if (body->isDynamic() && body->y > height * 2) o->alive = false;
+    }
 }
 
 void Engine::updateView() {
@@ -147,6 +152,21 @@ GameObject* Engine::find(const std::string& tag) {
     for (auto& o : objects)
         if (o->alive && o->tag == tag) return o.get();
     return nullptr;
+}
+
+std::vector<b2Fixture*> Engine::queryAABB(const SDL_FRect& area) {
+    struct Callback : b2QueryCallback {
+        std::vector<b2Fixture*> hits;
+        bool ReportFixture(b2Fixture* fixture) override {
+            hits.push_back(fixture);
+            return true;
+        }
+    } callback;
+    b2AABB box;
+    box.lowerBound = b2Vec2(area.x / PPM, area.y / PPM);
+    box.upperBound = b2Vec2((area.x + area.w) / PPM, (area.y + area.h) / PPM);
+    world->QueryAABB(&callback, box);
+    return callback.hits;
 }
 
 void Engine::requestLevel(const std::string& path) { requestedLevel = path; }
