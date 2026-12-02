@@ -13,6 +13,7 @@ float Engine::dt = 0;
 int Engine::targetFps = 60;
 SDL_Renderer* Engine::renderer = nullptr;
 View Engine::view;
+b2World* Engine::world = nullptr;
 float Engine::levelWidth = 0;
 SDL_Window* Engine::window = nullptr;
 bool Engine::running = false;
@@ -33,6 +34,7 @@ bool Engine::init(const char* t, int w, int h) {
     window = SDL_CreateWindow(t, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, w, h, 0);
     renderer = window ? SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED) : nullptr;
     if (!renderer) { SDL_Log("Window/renderer: %s", SDL_GetError()); return false; }
+    world = new b2World(b2Vec2(0.0f, 1800.0f / PPM));
     running = true;
     return true;
 }
@@ -62,6 +64,8 @@ void Engine::run() {
     }
     objects.clear();
     pending.clear();
+    delete world;
+    world = nullptr;
     Textures::clear();
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
@@ -70,6 +74,7 @@ void Engine::run() {
 
 void Engine::update() {
     for (size_t i = 0; i < objects.size(); ++i) objects[i]->update();
+    stepPhysics();
 
     for (auto& p : pending) objects.push_back(std::move(p));
     pending.clear();
@@ -89,6 +94,14 @@ void Engine::update() {
                         : "Power Runner | " + levelName + " | Lives: " + std::to_string(lives) +
                           " | Power: " + std::to_string(collected) + "/" + std::to_string(required);
     if (t != title) { title = t; SDL_SetWindowTitle(window, t.c_str()); }
+}
+
+void Engine::stepPhysics() {
+    for (auto& o : objects)
+        if (auto body = o->get<BodyComponent>()) body->pushToPhysics();
+    world->Step(dt, 8, 3);
+    for (auto& o : objects)
+        if (auto body = o->get<BodyComponent>()) body->pullFromPhysics();
 }
 
 void Engine::updateView() {

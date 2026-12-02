@@ -1,5 +1,9 @@
 {
   "name": "power-runner",
   "version-string": "1.0",
-  "dependencies": ["sdl2", "sdl2-image", "nlohmann-json"]
+  "builtin-baseline": "af839a44c17a927468f35c7a65e200aeba337da4",
+  "dependencies": ["sdl2", "sdl2-image", "nlohmann-json", "box2d"],
+  "overrides": [
+    { "name": "box2d", "version": "2.4.1", "port-version": 3 }
+  ]
 }
