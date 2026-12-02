@@ -8,16 +8,15 @@ public:
 
     void initialize() override { baseY = parent().get<BodyComponent>()->y; }
 
-    void update() override {
-        auto body = parent().get<BodyComponent>();
-        t += Engine::dt;
-        body->y = baseY + std::sin(t * 4) * 4;
+    void onContact(GameObject& other, bool begin) override {
+        if (!begin || other.tag != "player" || !parent().alive) return;
+        Engine::collected += value;
+        parent().alive = false;
+    }
 
-        auto player = findBody("player");
-        if (player && player->overlaps(*body)) {
-            Engine::collected += value;
-            parent().alive = false;
-        }
+    void update() override {
+        t += Engine::dt;
+        parent().get<BodyComponent>()->y = baseY + std::sin(t * 4) * 4;
     }
 
     void draw() override {}

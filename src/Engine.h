@@ -1,6 +1,7 @@
 #pragma once
 #include <SDL2/SDL.h>
 #include <box2d/box2d.h>
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
@@ -37,6 +38,8 @@ public:
 
     static GameObject* find(const std::string& tag);
     static std::vector<b2Fixture*> queryAABB(const SDL_FRect& area);
+    static b2Fixture* rayCast(SDL_FPoint from, SDL_FPoint to, const std::function<bool(b2Fixture*)>& accept,
+                              SDL_FPoint& hitPoint);
     static void requestLevel(const std::string& path);
     static void restartLevel() { requestLevel(currentLevel); }
     static void finishLevel();

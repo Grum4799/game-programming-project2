@@ -25,6 +25,7 @@ public:
     void initialize() { for (auto& c : components) c->initialize(); }
     void update()     { for (auto& c : components) c->update(); }
     void draw()       { for (auto& c : components) c->draw(); }
+    void contact(GameObject& other, bool begin) { for (auto& c : components) c->onContact(other, begin); }
 
 private:
     std::vector<std::unique_ptr<Component>> components;

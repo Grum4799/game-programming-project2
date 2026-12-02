@@ -5,9 +5,14 @@ class HazardComponent : public Component {
 public:
     HazardComponent(GameObject& parent, bool destroyOnHit) : Component(parent), destroyOnHit(destroyOnHit) {}
 
+    void onContact(GameObject& other, bool begin) override {
+        if (other.tag == "player") touchingPlayer = begin;
+    }
+
     void update() override {
+        if (!touchingPlayer || !parent().alive) return;
         GameObject* player = Engine::find("player");
-        if (!player || !player->get<BodyComponent>()->overlaps(*parent().get<BodyComponent>())) return;
+        if (!player) return;
         player->get<HealthComponent>()->hurt();
         if (destroyOnHit) parent().alive = false;
     }
@@ -16,4 +21,5 @@ public:
 
 private:
     bool destroyOnHit;
+    bool touchingPlayer = false;
 };

@@ -1,6 +1,6 @@
 {
   "name": "Level 3 - The Grid",
-  "next": "",
+  "next": "assets/level4.json",
   "required": 4,
   "width": 2880,
   "background": [16, 30, 32],
@@ -39,7 +39,7 @@
     { "prefab": "Drone", "set": { "Body": { "x": 2500, "y": 110 },
                                   "PatrolChase": { "left": 2400, "right": 2700, "range": 200 } } },
 
-    { "prefab": "Reactor", "set": { "Body": { "x": 2780, "y": 428 } } },
+    { "prefab": "ExitDoor", "set": { "Body": { "x": 2800, "y": 444 } } },
     { "prefab": "Player",  "set": { "Body": { "x": 40,   "y": 460 } } }
   ]
 }

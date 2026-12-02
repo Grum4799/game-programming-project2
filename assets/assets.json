@@ -3,6 +3,7 @@
     "battery": "assets/sprites/battery.png",
     "checkpoint": "assets/sprites/checkpoint.png",
     "checkpoint_on": "assets/sprites/checkpoint_on.png",
+    "controls_sign": "assets/sprites/controls_sign.png",
     "core": "assets/sprites/core.png",
     "crate": "assets/sprites/crate.png",
     "door": "assets/sprites/door.png",

@@ -27,6 +27,24 @@ SDL_Color Engine::background{20, 24, 36, 255};
 
 static const char* SAVE_FILE = "save.json";
 
+class ContactListener : public b2ContactListener {
+public:
+    struct Event { GameObject* a; GameObject* b; bool begin; };
+    std::vector<Event> events;
+
+    void BeginContact(b2Contact* contact) override { record(contact, true); }
+    void EndContact(b2Contact* contact) override { record(contact, false); }
+
+private:
+    void record(b2Contact* contact, bool begin) {
+        GameObject* a = BodyComponent::objectOf(contact->GetFixtureA()->GetBody());
+        GameObject* b = BodyComponent::objectOf(contact->GetFixtureB()->GetBody());
+        if (a && b) events.push_back({a, b, begin});
+    }
+};
+
+static ContactListener contactListener;
+
 bool Engine::init(const char* t, int w, int h) {
     width = w; height = h;
     view = View(w / 2.0f, h / 2.0f, float(w), float(h));
@@ -35,6 +53,7 @@ bool Engine::init(const char* t, int w, int h) {
     renderer = window ? SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED) : nullptr;
     if (!renderer) { SDL_Log("Window/renderer: %s", SDL_GetError()); return false; }
     world = new b2World(b2Vec2(0.0f, 1800.0f / PPM));
+    world->SetContactListener(&contactListener);
     running = true;
     return true;
 }
@@ -51,6 +70,8 @@ void Engine::run() {
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_QUIT || (e.type == SDL_KEYDOWN && e.key.keysym.sym == SDLK_ESCAPE)) running = false;
+            if (e.type == SDL_KEYDOWN && !e.key.repeat && e.key.keysym.sym >= SDLK_1 && e.key.keysym.sym <= SDLK_4)
+                requestLevel("assets/level" + std::to_string(e.key.keysym.sym - SDLK_0) + ".json");
             Input::processEvent(e);
         }
 
@@ -100,7 +121,13 @@ void Engine::update() {
 void Engine::stepPhysics() {
     for (auto& o : objects)
         if (auto body = o->get<BodyComponent>()) body->pushToPhysics();
+    contactListener.events.clear();
     world->Step(dt, 8, 3);
+    for (auto& e : contactListener.events) {
+        e.a->contact(*e.b, e.begin);
+        e.b->contact(*e.a, e.begin);
+    }
+    contactListener.events.clear();
     for (auto& o : objects) {
         auto body = o->get<BodyComponent>();
         if (!body) continue;
@@ -167,6 +194,27 @@ std::vector<b2Fixture*> Engine::queryAABB(const SDL_FRect& area) {
     box.upperBound = b2Vec2((area.x + area.w) / PPM, (area.y + area.h) / PPM);
     world->QueryAABB(&callback, box);
     return callback.hits;
+}
+
+b2Fixture* Engine::rayCast(SDL_FPoint from, SDL_FPoint to, const std::function<bool(b2Fixture*)>& accept,
+                           SDL_FPoint& hitPoint) {
+    struct Callback : b2RayCastCallback {
+        const std::function<bool(b2Fixture*)>& accept;
+        b2Fixture* hit = nullptr;
+        b2Vec2 point;
+        explicit Callback(const std::function<bool(b2Fixture*)>& a) : accept(a) {}
+        float ReportFixture(b2Fixture* fixture, const b2Vec2& p, const b2Vec2&, float fraction) override {
+            if (!accept(fixture)) return -1.0f;
+            hit = fixture;
+            point = p;
+            return fraction;
+        }
+    } callback(accept);
+    b2Vec2 a(from.x / PPM, from.y / PPM), b(to.x / PPM, to.y / PPM);
+    if (b2DistanceSquared(a, b) < 1e-6f) return nullptr;
+    world->RayCast(&callback, a, b);
+    hitPoint = callback.hit ? SDL_FPoint{callback.point.x * PPM, callback.point.y * PPM} : to;
+    return callback.hit;
 }
 
 void Engine::requestLevel(const std::string& path) { requestedLevel = path; }

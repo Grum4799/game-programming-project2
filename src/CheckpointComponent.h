@@ -7,20 +7,18 @@ public:
     CheckpointComponent(GameObject& parent, const std::string& activeTexture)
         : Component(parent), activeTexture(activeTexture) {}
 
-    void update() override {
-        GameObject* player = Engine::find("player");
-        auto body = parent().get<BodyComponent>();
-        if (active || !player) return;
-        auto pBody = player->get<BodyComponent>();
-        if (!pBody->overlaps(*body)) return;
-
+    void onContact(GameObject& other, bool begin) override {
+        if (!begin || active || other.tag != "player") return;
         active = true;
-        auto health = player->get<HealthComponent>();
+        auto body = parent().get<BodyComponent>();
+        auto pBody = other.get<BodyComponent>();
+        auto health = other.get<HealthComponent>();
         health->spawnX = body->centerX() - pBody->w / 2;
         health->spawnY = body->y + body->h - pBody->h;
         parent().get<SpriteComponent>()->setTexture(activeTexture);
     }
 
+    void update() override {}
     void draw() override {}
 
 private:

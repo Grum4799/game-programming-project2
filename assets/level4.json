@@ -1,0 +1,44 @@
+{
+  "name": "Level 4 - Physics Lab",
+  "next": "",
+  "required": 1,
+  "width": 1920,
+  "background": [22, 24, 34],
+  "objects": [
+    { "prefab": "Sign", "set": { "Body": { "x": 48, "y": 70 } } },
+
+    { "prefab": "Platform", "set": { "Body": { "x": 0,    "y": 508, "w": 1920 } } },
+    { "prefab": "Platform", "set": { "Body": { "x": 0,    "y": 44,  "w": 32, "h": 464 } } },
+    { "prefab": "Platform", "set": { "Body": { "x": 1888, "y": 44,  "w": 32, "h": 464 } } },
+
+    { "prefab": "Platform", "set": { "Body": { "x": 420,  "y": 400, "w": 256, "angle": 25 } } },
+    { "prefab": "Platform", "set": { "Body": { "x": 1000, "y": 380, "w": 160 } } },
+    { "prefab": "Platform", "set": { "Body": { "x": 1320, "y": 260, "w": 128 } } },
+
+    { "prefab": "Crate", "set": { "Body": { "x": 450, "y": 300 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 500, "y": 260 } } },
+
+    { "prefab": "Crate", "set": { "Body": { "x": 760, "y": 476 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 792, "y": 476 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 824, "y": 476 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 856, "y": 476 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 776, "y": 444 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 808, "y": 444 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 840, "y": 444 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 792, "y": 412 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 824, "y": 412 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 808, "y": 380 } } },
+
+    { "prefab": "Crate", "set": { "Body": { "x": 1064, "y": 348 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 1064, "y": 316 } } },
+    { "prefab": "Crate", "set": { "Body": { "x": 1064, "y": 284 } } },
+
+    { "prefab": "Battery", "set": { "Body": { "x": 1374, "y": 216 } } },
+
+    { "prefab": "Drone", "set": { "Body": { "x": 1560, "y": 120 },
+                                  "PatrolChase": { "left": 1480, "right": 1800, "range": 220 } } },
+
+    { "prefab": "Reactor", "set": { "Body": { "x": 1800, "y": 428 } } },
+    { "prefab": "Player",  "set": { "Body": { "x": 380, "y": 460 }, "PhysicsTools": { "laser": true } } }
+  ]
+}

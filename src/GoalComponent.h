@@ -8,14 +8,17 @@ public:
     GoalComponent(GameObject& parent, const std::string& unlockedTexture)
         : Component(parent), unlockedTexture(unlockedTexture) {}
 
+    void onContact(GameObject& other, bool begin) override {
+        if (other.tag == "player") touchingPlayer = begin;
+    }
+
     void update() override {
         if (Engine::won || Engine::collected < Engine::required) return;
         if (!unlocked) {
             unlocked = true;
             parent().get<SpriteComponent>()->setTexture(unlockedTexture);
         }
-        auto player = findBody("player");
-        if (player && player->overlaps(*parent().get<BodyComponent>())) Engine::finishLevel();
+        if (touchingPlayer) Engine::finishLevel();
     }
 
     void draw() override {}
@@ -23,4 +26,5 @@ public:
 private:
     std::string unlockedTexture;
     bool unlocked = false;
+    bool touchingPlayer = false;
 };

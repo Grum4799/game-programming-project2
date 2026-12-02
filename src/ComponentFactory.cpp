@@ -7,6 +7,7 @@
 #include "GoalComponent.h"
 #include "HazardComponent.h"
 #include "HealthComponent.h"
+#include "ImpactFlashComponent.h"
 #include "PatrolChaseComponent.h"
 #include "PhysicsToolsComponent.h"
 #include "PickupComponent.h"
@@ -47,9 +48,11 @@ std::map<std::string, std::function<void(GameObject&, const json&)>> ComponentFa
     {"Pickup",     [](GameObject& o, const json& j) { o.add<PickupComponent>(j.value("value", 1)); }},
     {"Goal",       [](GameObject& o, const json& j) { o.add<GoalComponent>(j.at("unlockedTexture").get<std::string>()); }},
     {"Checkpoint", [](GameObject& o, const json& j) { o.add<CheckpointComponent>(j.at("activeTexture").get<std::string>()); }},
+    {"ImpactFlash", [](GameObject& o, const json& j) { o.add<ImpactFlashComponent>(j.value("duration", 0.2f)); }},
     {"PhysicsTools", [](GameObject& o, const json& j) {
         o.add<PhysicsToolsComponent>(j.value("range", 160.f), j.value("pushForce", 3000.f),
-                                     j.value("launchSpeed", 650.f), j.value("spinSpeed", 720.f));
+                                     j.value("launchSpeed", 650.f), j.value("spinSpeed", 720.f),
+                                     j.value("laser", false), j.value("laserLength", 600.f));
     }},
 };
 

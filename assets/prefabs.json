@@ -12,8 +12,16 @@
   "Crate": {
     "tag": "crate",
     "components": [
-      { "type": "Body", "w": 32, "h": 32, "gravity": true, "collides": true, "rotates": true, "friction": 0.6 },
-      { "type": "Sprite", "texture": "crate" }
+      { "type": "Body", "w": 32, "h": 32, "gravity": true, "collides": true, "rotates": true, "friction": 0.4 },
+      { "type": "Sprite", "texture": "crate" },
+      { "type": "ImpactFlash", "duration": 0.2 }
+    ]
+  },
+  "Sign": {
+    "tag": "sign",
+    "components": [
+      { "type": "Body", "w": 312, "h": 214 },
+      { "type": "Sprite", "texture": "controls_sign" }
     ]
   },
   "Drone": {
