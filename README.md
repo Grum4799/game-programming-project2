@@ -21,6 +21,18 @@ This game is a simple platformer where you collect batteries avoid enemies and t
 - **1 - 4** - jump straight to a level
 - **Esc** - quit
 
+## Building and Running
+Command Line instructions
+```
+cmake --preset windows
+cmake --build --preset windows
+```
+Then just go to your build/Debug folder inside of the project and run PowerRunner.exe
+
+## AI Assistance
+ai was used to help debug and understand the concepts that were used in the game along with some explanations of more specific things
+the work is mine however
+
 ## How the engine works
 Every object in the game is a `GameObject`, and its behavior comes from the components attached to it. Objects are built from JSON. `assets/prefabs.json` lists the components for each kind of object, and the level files place those objects and change their values. A factory (`ComponentFactory`) uses a map of component names to functions to create each component and add it to the object. The engine also owns a static Box2D world that steps every frame with deltaTime, and every Body component owns a Box2D body whose userData points back to its `GameObject`.
 
