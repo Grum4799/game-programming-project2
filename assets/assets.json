@@ -15,5 +15,27 @@
     "reactor": "assets/sprites/reactor.png",
     "reactor_on": "assets/sprites/reactor_on.png",
     "robot": "assets/sprites/robot.png"
+  },
+  "sounds": {
+    "checkpoint": "assets/sounds/checkpoint.wav",
+    "crate_hit": "assets/sounds/crate_hit.wav",
+    "crate_remove": "assets/sounds/crate_remove.wav",
+    "crate_spawn": "assets/sounds/crate_spawn.wav",
+    "door_unlock": "assets/sounds/door_unlock.wav",
+    "hurt": "assets/sounds/hurt.wav",
+    "jump": "assets/sounds/jump.wav",
+    "laser": "assets/sounds/laser.wav",
+    "launch": "assets/sounds/launch.wav",
+    "level_complete": "assets/sounds/level_complete.wav",
+    "pickup": "assets/sounds/pickup.wav",
+    "platform_break": "assets/sounds/platform_break.wav",
+    "shoot": "assets/sounds/shoot.wav"
+  },
+  "music": {
+    "level1": "assets/music/level1.ogg",
+    "level2": "assets/music/level2.ogg",
+    "level3": "assets/music/level3.ogg",
+    "level4": "assets/music/level4.ogg",
+    "win": "assets/music/win.ogg"
   }
 }

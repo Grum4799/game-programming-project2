@@ -6,6 +6,7 @@
 #include "BodyComponent.h"
 #include "ComponentFactory.h"
 #include "Input.h"
+#include "Sounds.h"
 #include "Textures.h"
 
 int Engine::width = 0, Engine::height = 0;
@@ -89,6 +90,7 @@ void Engine::run() {
     delete world;
     world = nullptr;
     Textures::clear();
+    Sounds::clear();
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
@@ -233,6 +235,7 @@ void Engine::loadLevel(const std::string& path) {
     nextLevel = level.value("next", "");
     required = level.value("required", 0);
     levelWidth = level.value("width", float(width));
+    Sounds::playMusic(level.value("music", ""));
     if (level.contains("background")) {
         auto bg = level["background"];
         background = {Uint8(bg[0]), Uint8(bg[1]), Uint8(bg[2]), 255};
@@ -246,8 +249,10 @@ void Engine::loadLevel(const std::string& path) {
 }
 
 void Engine::finishLevel() {
+    Sounds::play("level_complete");
     if (!nextLevel.empty()) { requestLevel(nextLevel); return; }
     won = true;
+    Sounds::playMusic("win");
     for (auto& o : objects)
         if (o->tag == "enemy" || o->tag == "projectile") o->alive = false;
     std::remove(SAVE_FILE);

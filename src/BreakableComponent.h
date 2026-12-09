@@ -30,6 +30,7 @@ public:
 
         if (timer >= breakTime) {
             broken = true;
+            Sounds::play("platform_break");
             timer = 0;
             body->solid = sprite->visible = false;
         }

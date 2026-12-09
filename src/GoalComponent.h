@@ -16,6 +16,7 @@ public:
         if (Engine::won || Engine::collected < Engine::required) return;
         if (!unlocked) {
             unlocked = true;
+            Sounds::play("door_unlock");
             parent().get<SpriteComponent>()->setTexture(unlockedTexture);
         }
         if (touchingPlayer) Engine::finishLevel();

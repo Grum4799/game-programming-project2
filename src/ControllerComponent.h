@@ -19,6 +19,7 @@ public:
         if (jump && body->ground) {
             body->setLinearVelocity(body->vx, 0);
             body->applyImpulse(0, -jumpSpeed * body->mass());
+            Sounds::play("jump");
         }
     }
 

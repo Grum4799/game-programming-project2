@@ -1,4 +1,5 @@
 #pragma once
+#include <cmath>
 #include "SpriteComponent.h"
 
 class ImpactFlashComponent : public Component {
@@ -10,6 +11,8 @@ public:
         auto otherBody = other.get<BodyComponent>();
         if (!otherBody || otherBody->body->GetFixtureList()->IsSensor()) return;
         timer = duration;
+        auto me = parent().get<BodyComponent>();
+        if (std::hypot(me->vx - otherBody->vx, me->vy - otherBody->vy) > 200) Sounds::play("crate_hit");
     }
 
     void update() override {

@@ -16,6 +16,7 @@ public:
 
     void hurt() {
         if (invulnerable > 0) return;
+        Sounds::play("hurt");
         if (--lives <= 0) { Engine::restartLevel(); return; }
         invulnerable = invulnerableTime;
         respawn();

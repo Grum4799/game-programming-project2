@@ -11,6 +11,7 @@ public:
     void onContact(GameObject& other, bool begin) override {
         if (!begin || other.tag != "player" || !parent().alive) return;
         Engine::collected += value;
+        Sounds::play("pickup");
         parent().alive = false;
     }
 

@@ -1,5 +1,6 @@
 {
   "name": "Level 4 - Physics Lab",
+  "music": "level4",
   "next": "",
   "required": 1,
   "width": 1920,
@@ -36,7 +37,7 @@
     { "prefab": "Battery", "set": { "Body": { "x": 1374, "y": 216 } } },
 
     { "prefab": "Drone", "set": { "Body": { "x": 1560, "y": 120 },
-                                  "PatrolChase": { "left": 1480, "right": 1800, "range": 220 } } },
+              "PatrolChase": { "left": 1480, "right": 1800, "range": 220 } } },
 
     { "prefab": "Reactor", "set": { "Body": { "x": 1800, "y": 428 } } },
     { "prefab": "Player",  "set": { "Body": { "x": 380, "y": 460 }, "PhysicsTools": { "laser": true } } }

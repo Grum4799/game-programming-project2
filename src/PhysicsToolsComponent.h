@@ -16,11 +16,13 @@ public:
         SDL_FPoint mouse = Engine::view.toWorld(float(Input::mouseX()), float(Input::mouseY()));
         queryTimer = std::max(0.0f, queryTimer - Engine::dt);
 
-        if (Input::wasKeyPressed(SDLK_q)) laserOn = !laserOn;
+        if (Input::wasKeyPressed(SDLK_q)) { laserOn = !laserOn; Sounds::play("laser"); }
         if (laserOn) updateLaser(me, mouse);
 
-        if (Input::wasMouseClicked(SDL_BUTTON_LEFT))
+        if (Input::wasMouseClicked(SDL_BUTTON_LEFT)) {
             Engine::spawn("Crate", {{"Body", {{"x", mouse.x - 16}, {"y", mouse.y - 16}}}});
+            Sounds::play("crate_spawn");
+        }
 
         if (Input::wasMouseClicked(SDL_BUTTON_RIGHT)) removeAt(mouse);
 
@@ -28,6 +30,7 @@ public:
         bool launch = Input::wasKeyPressed(SDLK_e);
         bool spin = Input::wasKeyPressed(SDLK_r);
         if (!push && !launch && !spin) return;
+        if (launch || spin) Sounds::play("launch");
 
         for (BodyComponent* crate : cratesNear(me->centerX(), me->centerY())) {
             if (push) {
@@ -133,6 +136,7 @@ private:
             if (o->tag == "crate" || o->tag == "enemy" || o->tag == "projectile") {
                 showQuery(boundsOf(f), {});
                 o->alive = false;
+                Sounds::play("crate_remove");
                 return;
             }
         }

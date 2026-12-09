@@ -21,6 +21,7 @@ public:
 
         Engine::spawn(projectile, {{"Body", {{"x", body->centerX() - 7}, {"y", body->centerY() - 7},
                                              {"vx", dx / dist * speed}, {"vy", dy / dist * speed}}}});
+        Sounds::play("shoot");
         timer = cooldown;
     }
 

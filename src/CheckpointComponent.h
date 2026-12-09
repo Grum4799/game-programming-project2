@@ -10,6 +10,7 @@ public:
     void onContact(GameObject& other, bool begin) override {
         if (!begin || active || other.tag != "player") return;
         active = true;
+        Sounds::play("checkpoint");
         auto body = parent().get<BodyComponent>();
         auto pBody = other.get<BodyComponent>();
         auto health = other.get<HealthComponent>();
